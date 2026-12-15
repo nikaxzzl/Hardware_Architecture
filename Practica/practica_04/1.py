@@ -1,0 +1,25 @@
+import os
+import pandas as pd
+import matplotlib.pyplot as plt
+
+base_dir = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(base_dir, "telemetry.csv")
+plot_path = os.path.join(base_dir, "telemetry_plot.png")
+
+df = pd.read_csv(csv_path, encoding="utf-8")
+df = df[df["sensor_ok"] == 1]
+
+print("Количество достоверных отсчётов:", len(df))
+print(df.describe())
+
+t = df["time_ms"] / 1000.0
+
+plt.figure(figsize=(10, 4))
+plt.plot(t, df["voltage"])
+plt.xlabel("Время, с")
+plt.ylabel("Напряжение, В")
+plt.title("Телеметрия с аналогового входа A0")
+plt.grid(True)
+plt.tight_layout()
+plt.savefig(plot_path, dpi=150)
+plt.show()
